@@ -1,0 +1,6 @@
+{
+  "name": "California Housing Lab",
+  "description": "Task 1 Linear Regression workflow, interactive house price predictor, EDA dashboard, Jupyter Notebook, and 3-page PDF report for the California Housing dataset.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

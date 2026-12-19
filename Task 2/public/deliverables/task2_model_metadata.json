@@ -1,0 +1,66 @@
+{
+  "project": "California Housing Lab — Task 2",
+  "generatedAt": "2026-12-19",
+  "dataset": "California Housing (20,640 rows, 8 features, target=HousePrice)",
+  "split": "80% Train (16,512) / 20% Test (4,128), random_state=42",
+  "scaler": {
+    "type": "StandardScaler",
+    "means": [
+      3.866184,
+      28.652313,
+      5.413598,
+      1.097894,
+      1425.76187,
+      3.100561,
+      35.639667,
+      -119.576371
+    ],
+    "stds": [
+      1.898758,
+      12.632987,
+      2.293465,
+      0.464373,
+      1145.837753,
+      11.586802,
+      2.133027,
+      2.005584
+    ]
+  },
+  "baselineBestModel": "Decision Tree Regressor",
+  "optimizedBestModel": "Decision Tree (Optimized)",
+  "baselineModels": [
+    {
+      "name": "Linear Regression",
+      "params": "OLS (StandardScaler pipeline)",
+      "testMetrics": {
+        "mae": 0.5467,
+        "mse": 0.5578,
+        "rmse": 0.7469,
+        "r2": 0.5914
+      },
+      "cvRmse": 0.7358
+    },
+    {
+      "name": "Ridge Regression",
+      "params": "alpha=1.0 (L2 + StandardScaler)",
+      "testMetrics": {
+        "mae": 0.5467,
+        "mse": 0.5578,
+        "rmse": 0.7469,
+        "r2": 0.5914
+      },
+      "cvRmse": 0.7358
+    },
+    {
+      "name": "Decision Tree Regressor",
+      "params": "max_depth=5, leaves=32, seed=42",
+      "testMetrics": {
+        "mae": 0.5353,
+        "mse": 0.5484,
+        "rmse": 0.7405,
+        "r2": 0.5984
+      },
+      "cvRmse": 0.7202
+    }
+  ]
+}

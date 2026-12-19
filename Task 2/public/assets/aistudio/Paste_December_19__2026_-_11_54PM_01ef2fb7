@@ -1,0 +1,1254 @@
+# California Housing Lab – Task 2: Feature Engineering, Model Optimization & Performance Comparison
+
+## 1. Project Overview
+
+Act as an expert Machine Learning Engineer, Data Scientist, Python Developer and UI/UX Designer.
+
+Your task is to upgrade my existing project, **California Housing Lab**, which was developed as part of Artificial Intelligence & Machine Learning Task 1 at Maincrafts Technology.
+
+The existing project focuses on house price prediction using the California Housing Dataset and basic Machine Learning techniques.
+
+Extend this project to satisfy the requirements of **Artificial Intelligence & Machine Learning Task 2 – Feature Engineering, Model Optimization & Performance Comparison**.
+
+The upgraded project should demonstrate a professional, industry-aligned Machine Learning workflow involving data preprocessing, feature scaling, multiple regression algorithms, model optimization, performance evaluation, visual validation and intelligent model selection.
+
+**Project Name:** California Housing Lab
+
+**Project Subtitle:** Feature Engineering, Model Optimization & Performance Comparison
+
+**Project Tagline:** Transforming Housing Data into Intelligent Predictions.
+
+---
+
+## 2. Important Development Instructions
+
+- Do not create an entirely new project from scratch.
+- Do not change the existing project name.
+- First inspect and understand the complete existing Task 1 source code, folder structure, dependencies, technologies, design and functionality.
+- Reuse existing components, functions, dataset-loading logic, prediction mechanisms and visualizations wherever appropriate.
+- Preserve all existing working features.
+- Preserve the existing branding, colour palette and design language if the project has a graphical interface.
+- Refactor inefficient, redundant or outdated code where necessary.
+- Extend the existing project instead of replacing it.
+- Maintain backward compatibility wherever practical.
+- Fix existing bugs and errors discovered during development.
+- Ensure that every newly introduced feature is fully functional.
+- Do not use hardcoded, fabricated or randomly generated model performance results.
+- All predictions, evaluation metrics, charts and conclusions must be derived from actual Machine Learning computations.
+- Prioritize the mandatory Task 2 deliverables before implementing optional enhancements.
+
+---
+
+## 3. Project Objectives
+
+The upgraded California Housing Lab must:
+
+- Prepare real-world housing data for Machine Learning.
+- Perform feature engineering and preprocessing.
+- Implement feature scaling using StandardScaler.
+- Train multiple regression algorithms.
+- Compare different Machine Learning models.
+- Improve model generalization.
+- Introduce regularization and overfitting prevention.
+- Evaluate models using standardized performance metrics.
+- Perform hyperparameter optimization as an additional enhancement.
+- Visualize actual and predicted house prices.
+- Automatically identify the best-performing model.
+- Provide proper justification for model selection.
+- Allow users to make house price predictions using trained models.
+- Generate downloadable evaluation results and reports.
+- Demonstrate a complete, reproducible Machine Learning pipeline.
+
+---
+
+## 4. Technologies and Libraries
+
+Retain the existing technology stack wherever possible.
+
+### Core Machine Learning Technologies
+
+- Python
+- Jupyter Notebook
+- pandas
+- NumPy
+- scikit-learn
+- Matplotlib
+- Seaborn
+- Joblib
+
+### Additional Technologies (If Required)
+
+- Plotly for interactive visualizations
+- Streamlit for an interactive Python dashboard
+- FastAPI or Flask for serving Machine Learning predictions
+- React, HTML, CSS and JavaScript if already used in the existing project
+
+Do not unnecessarily migrate the project to another framework.
+
+---
+
+## 5. California Housing Dataset Integration
+
+Continue using the official California Housing Dataset available through scikit-learn.
+
+Load the dataset using:
+
+```python
+from sklearn.datasets import fetch_california_housing
+
+data = fetch_california_housing(as_frame=True)
+```
+
+The dataset contains 20,640 observations and eight input features.
+
+### Input Features
+
+| Feature | Description |
+|---|---|
+| MedInc | Median income of households |
+| HouseAge | Median house age |
+| AveRooms | Average number of rooms per household |
+| AveBedrms | Average number of bedrooms per household |
+| Population | Population of the geographical block |
+| AveOccup | Average household occupancy |
+| Latitude | Geographical latitude |
+| Longitude | Geographical longitude |
+
+### Target Variable
+
+- Median House Value
+- Rename the target column to `HousePrice`.
+- The target values are expressed in units of $100,000.
+- Convert predicted values into actual US dollar amounts wherever appropriate for user-facing displays.
+
+Reuse the existing dataset-loading implementation if it is correct.
+
+Do not substitute the dataset with synthetic or randomly generated housing records.
+
+---
+
+## 6. Dataset Exploration and Analysis
+
+Create or enhance the existing Exploratory Data Analysis (EDA) module.
+
+Include:
+
+- Dataset preview
+- Total number of records
+- Total number of features
+- Column names
+- Data types
+- Missing value analysis
+- Duplicate record analysis
+- Descriptive statistics
+- Minimum and maximum values
+- Mean and median values
+- Standard deviation
+- Quartile distribution
+- Feature distributions
+- Target variable distribution
+- Outlier detection
+- Correlation analysis
+
+Use appropriate pandas functions:
+
+```python
+df.head()
+df.shape
+df.info()
+df.describe()
+df.isnull().sum()
+df.duplicated().sum()
+df.corr()
+```
+
+### Visualizations
+
+Generate:
+
+- Feature distribution histograms
+- Correlation heatmap
+- Box plots for outlier identification
+- Median income vs house price scatter plot
+- House age vs house price scatter plot
+- Population distribution
+- House price distribution
+- Geographical distribution of housing prices
+
+For geographical visualization, use latitude and longitude to display housing observations across California, with colour representing house values.
+
+Do not automatically remove outliers or duplicate observations without analysing and documenting their impact.
+
+---
+
+## 7. Data Preprocessing
+
+Implement a structured data preprocessing pipeline.
+
+The pipeline should:
+
+1. Load the dataset.
+2. Inspect data types.
+3. Check missing values.
+4. Check duplicate records.
+5. Identify unusual values.
+6. Separate input features from the target variable.
+7. Split the dataset into training and testing sets.
+8. Perform feature scaling.
+9. Prepare data for model training.
+
+Separate features and target using:
+
+```python
+X = df.drop("HousePrice", axis=1)
+y = df["HousePrice"]
+```
+
+Handle missing values only if they are actually detected.
+
+Display or document the preprocessing operations performed.
+
+Ensure that preprocessing is consistent during both model training and future predictions.
+
+---
+
+## 8. Train-Test Split
+
+Divide the dataset into:
+
+- Training dataset: 80%
+- Testing dataset: 20%
+
+Use:
+
+```python
+from sklearn.model_selection import train_test_split
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42
+)
+```
+
+Requirements:
+
+- Maintain reproducibility using a fixed random state.
+- Use the same train-test split for all three mandatory models.
+- Prevent test data from influencing model training.
+- Display the number of training and testing observations.
+- Include a pie chart or progress bar representing the dataset split if an interface already exists.
+
+---
+
+## 9. Feature Scaling – Mandatory Requirement
+
+Implement feature standardization using StandardScaler from scikit-learn.
+
+Different housing features have different numerical ranges. Standardization should transform features so that they have approximately zero mean and unit variance in the training dataset.
+
+Use:
+
+```python
+from sklearn.preprocessing import StandardScaler
+
+scaler = StandardScaler()
+
+X_train_scaled = scaler.fit_transform(X_train)
+X_test_scaled = scaler.transform(X_test)
+```
+
+### Standardization Formula
+
+z = (x − μ) / σ
+
+Where:
+
+- x = original feature value
+- μ = training feature mean
+- σ = training feature standard deviation
+- z = standardized feature value
+
+### Requirements
+
+- Fit the scaler exclusively on training data.
+- Apply the same fitted scaler to testing data.
+- Never fit the scaler on the complete dataset before splitting.
+- Prevent data leakage.
+- Preserve feature names for interpretation.
+- Display original and standardized feature values.
+- Generate before-and-after scaling visualizations.
+- Explain the importance of feature scaling, particularly for regularized models such as Ridge Regression.
+- Explain that Decision Trees generally do not require feature scaling.
+
+Prefer scikit-learn Pipelines to combine preprocessing and model training safely.
+
+---
+
+## 10. Multiple Machine Learning Models – Mandatory Requirement
+
+Upgrade the existing single-model prediction system into a multiple-model Machine Learning system.
+
+Implement the following three mandatory regression algorithms.
+
+### Model 1: Linear Regression
+
+Use:
+
+```python
+from sklearn.linear_model import LinearRegression
+
+LinearRegression()
+```
+
+Purpose:
+
+- Serve as the baseline model.
+- Identify linear relationships between housing attributes and house prices.
+- Provide a simple and interpretable regression model.
+
+Include:
+
+- Model coefficients
+- Intercept
+- Training performance
+- Testing performance
+- Actual vs predicted values
+
+### Model 2: Ridge Regression
+
+Use:
+
+```python
+from sklearn.linear_model import Ridge
+
+Ridge(alpha=1.0)
+```
+
+Purpose:
+
+- Introduce L2 regularization.
+- Penalize excessively large model coefficients.
+- Help control overfitting.
+- Improve model stability.
+
+Include:
+
+- Regularization parameter
+- Model coefficients
+- Training performance
+- Testing performance
+- Comparison with Linear Regression
+
+### Model 3: Decision Tree Regressor
+
+Use:
+
+```python
+from sklearn.tree import DecisionTreeRegressor
+
+DecisionTreeRegressor(
+    max_depth=5,
+    random_state=42
+)
+```
+
+Purpose:
+
+- Capture nonlinear relationships.
+- Learn decision-based prediction rules.
+- Identify important housing features.
+- Demonstrate a different Machine Learning approach.
+
+Include:
+
+- Maximum tree depth
+- Number of leaves
+- Feature importance
+- Training performance
+- Testing performance
+- Decision tree visualization
+
+### Model Training Requirements
+
+- Train all three models on the same training observations.
+- Evaluate all models using the same testing observations.
+- Store trained models in a structured dictionary or equivalent registry.
+- Maintain consistent preprocessing.
+- Ensure that each model can independently generate predictions.
+- Record model training and prediction times as optional metrics.
+
+---
+
+## 11. Model Optimization and Hyperparameter Tuning
+
+In addition to the mandatory baseline configurations, implement an optional model optimization module.
+
+Do not replace the required baseline models with optimized versions. Display baseline and optimized results separately.
+
+### Ridge Regression Optimization
+
+Experiment with different alpha values:
+
+```python
+alpha_values = [
+    0.001, 0.01, 0.1, 1,
+    10, 100, 1000
+]
+```
+
+Identify the most suitable regularization strength through cross-validation.
+
+### Decision Tree Optimization
+
+Experiment with:
+
+- max_depth
+- min_samples_split
+- min_samples_leaf
+- max_features
+- ccp_alpha
+
+Suggested search space:
+
+```python
+param_grid = {
+    "max_depth": [3, 5, 7, 10, 15, None],
+    "min_samples_split": [2, 5, 10],
+    "min_samples_leaf": [1, 2, 5, 10]
+}
+```
+
+Use:
+
+- GridSearchCV or RandomizedSearchCV
+- Five-fold cross-validation
+- RMSE-based scoring
+- Reproducible random states
+
+Ensure that all hyperparameter tuning is performed exclusively using training data.
+
+Keep the testing dataset untouched until final evaluation.
+
+Display:
+
+- Original parameters
+- Optimized parameters
+- Cross-validation performance
+- Baseline performance
+- Optimized performance
+- Improvement percentage
+- Optimization summary
+
+Do not claim that optimization improves performance unless supported by actual evaluation results.
+
+---
+
+## 12. Model Evaluation and Performance Metrics
+
+Evaluate every mandatory model using the following metrics.
+
+### Mandatory Metrics
+
+#### Root Mean Squared Error (RMSE)
+
+RMSE measures the magnitude of prediction errors, giving greater weight to large errors.
+
+Lower RMSE indicates better predictive performance.
+
+#### R² Score
+
+R² measures how much of the variation in the target variable is explained by the model.
+
+Higher R² generally indicates better performance on the same dataset.
+
+### Additional Metrics
+
+Include the following as optional enhancements:
+
+- Mean Absolute Error (MAE)
+- Mean Squared Error (MSE)
+- Training R²
+- Testing R²
+- Cross-validation RMSE
+- Training time
+- Prediction time
+
+Use compatible scikit-learn implementations:
+
+```python
+from sklearn.metrics import (
+    mean_absolute_error,
+    mean_squared_error,
+    r2_score
+)
+
+rmse = np.sqrt(
+    mean_squared_error(y_test, predictions)
+)
+
+r2 = r2_score(y_test, predictions)
+```
+
+Avoid deprecated parameters that may cause errors in newer scikit-learn versions.
+
+Clearly distinguish regression performance metrics from classification accuracy.
+
+Do not display R² as classification accuracy.
+
+---
+
+## 13. Model Performance Comparison Table – Mandatory Requirement
+
+Generate a structured pandas DataFrame containing the actual performance results of all three models.
+
+The table must include:
+
+| Model | RMSE | R² Score |
+|---|---|---|
+| Linear Regression | Calculated value | Calculated value |
+| Ridge Regression | Calculated value | Calculated value |
+| Decision Tree | Calculated value | Calculated value |
+
+An enhanced comparison table may also contain:
+
+- MAE
+- MSE
+- Training R²
+- Testing R²
+- Cross-validation score
+- Training time
+- Model rank
+
+Requirements:
+
+- Calculate all values dynamically.
+- Highlight the best-performing model.
+- Highlight the lowest RMSE.
+- Highlight the highest R².
+- Allow sorting by performance metrics if an interface exists.
+- Export the comparison table as CSV.
+- Display baseline and optimized results separately.
+- Never use fabricated performance values.
+
+---
+
+## 14. Model Performance Visualization
+
+Generate professional, properly labelled visualizations.
+
+### A. RMSE Comparison
+
+Create a bar chart comparing RMSE values across all models.
+
+Highlight the model with the lowest RMSE.
+
+### B. R² Score Comparison
+
+Create a bar chart comparing R² scores across all models.
+
+Highlight the model with the highest R².
+
+### C. Actual vs Predicted House Prices – Mandatory
+
+Generate a scatter plot containing:
+
+- Actual house prices on the X-axis
+- Predicted house prices on the Y-axis
+- A red diagonal reference line representing perfect predictions
+- Clearly labelled axes
+- Model name
+- Appropriate chart title
+
+Use the dynamically selected best-performing model.
+
+Also provide individual plots for the other models as an optional enhancement.
+
+### D. Residual Analysis
+
+Generate:
+
+- Residual distribution histogram
+- Residuals vs predicted values scatter plot
+- Zero-error reference line
+
+Use residual analysis to identify systematic prediction errors.
+
+### E. Training vs Testing Performance
+
+Compare training and testing performance to identify potential overfitting and underfitting.
+
+### F. Feature Importance
+
+Display:
+
+- Linear Regression coefficients
+- Ridge Regression coefficients
+- Decision Tree feature importance
+
+Explain that coefficients and tree-based importance values represent different concepts and should not be directly compared as identical measurements.
+
+### G. Decision Tree Visualization
+
+Generate a readable visualization of the trained Decision Tree.
+
+Allow users to understand how feature-based decisions contribute to predictions.
+
+All graphs must be generated using actual model outputs and must be exportable as image files.
+
+---
+
+## 15. Overfitting and Underfitting Analysis
+
+Implement a dedicated analysis section explaining model generalization.
+
+Compare:
+
+- Training RMSE
+- Testing RMSE
+- Training R²
+- Testing R²
+- Cross-validation performance
+
+Identify possible cases of:
+
+### Overfitting
+
+When a model performs substantially better on training data than on unseen data.
+
+### Underfitting
+
+When a model performs poorly on both training and testing data.
+
+### Good Generalization
+
+When a model demonstrates satisfactory and reasonably consistent performance across training and unseen data.
+
+Explain how:
+
+- Ridge regularization controls model coefficients.
+- Decision Tree depth restrictions control model complexity.
+- Cross-validation provides more reliable performance estimates.
+- Hyperparameter tuning helps balance bias and variance.
+
+Treat automated overfitting warnings as diagnostic indicators rather than definitive conclusions.
+
+---
+
+## 16. Intelligent Best Model Selection
+
+Automatically identify the best-performing model.
+
+Use RMSE as the primary comparison metric and R² as a supporting metric.
+
+For the mandatory baseline comparison:
+
+```python
+best_model_name = results_df["RMSE"].idxmin()
+best_model = models[best_model_name]
+```
+
+For optimized model selection, prefer training-only cross-validation results and use the test set for final evaluation.
+
+Display:
+
+- Best model name
+- RMSE
+- R² score
+- MAE
+- Model parameters
+- Performance rank
+- Strengths
+- Limitations
+- Reason for selection
+
+Generate a dynamic explanation based on the actual results.
+
+Do not automatically assume that Linear Regression, Ridge Regression or Decision Tree is the best model.
+
+The final selected model must be justified using measurable performance results.
+
+---
+
+## 17. Upgrade the Existing House Price Prediction System
+
+If Task 1 already contains a house price prediction interface, retain it and upgrade its underlying prediction logic.
+
+Allow users to enter:
+
+- Median household income
+- House age
+- Average rooms
+- Average bedrooms
+- Population
+- Average occupancy
+- Latitude
+- Longitude
+
+### Model Selection Options
+
+Provide the following options:
+
+- Automatic Best Model
+- Linear Regression
+- Ridge Regression
+- Decision Tree Regressor
+
+### Prediction Output
+
+Display:
+
+- Estimated median house value
+- Selected model
+- Model RMSE
+- Model R² score
+- Model description
+- Comparison of predictions from all three models
+
+Format predicted house prices in US dollars.
+
+For example, a model output of 2.5 corresponds to $250,000.
+
+### Input Validation
+
+- Reject invalid numeric inputs.
+- Prevent negative values where inappropriate.
+- Validate latitude and longitude.
+- Ensure required fields are completed.
+- Warn users about inputs outside the training data range.
+- Handle prediction failures gracefully.
+- Preserve the correct feature order.
+
+Apply the same preprocessing pipeline used during training before generating predictions.
+
+Do not retrain the model every time a user requests a prediction.
+
+Include a disclaimer explaining that predictions are based on historical California housing data and are not current real estate valuations.
+
+---
+
+## 18. Existing Dashboard and UI/UX Enhancements
+
+If the Task 1 project already contains a website or dashboard, extend its existing interface with the following modules.
+
+If the project is notebook-only, implement these sections within the notebook instead. Do not make a website a prerequisite for completing Task 2.
+
+### A. Overview Dashboard
+
+Display summary cards containing:
+
+- Total dataset records
+- Number of features
+- Number of trained models
+- Training dataset size
+- Testing dataset size
+- Best-performing model
+- Lowest RMSE
+- Highest R²
+
+### B. Dataset Explorer
+
+Include:
+
+- Searchable dataset table
+- Feature descriptions
+- Dataset statistics
+- Data distribution charts
+- Correlation heatmap
+- Geographical housing visualization
+
+### C. Preprocessing Laboratory
+
+Display:
+
+- Data preprocessing workflow
+- Missing value analysis
+- Feature scaling demonstration
+- Original vs standardized values
+- Train-test split visualization
+- Preprocessing explanations
+
+### D. Model Laboratory
+
+Create individual model cards for:
+
+- Linear Regression
+- Ridge Regression
+- Decision Tree Regressor
+
+Each card should display:
+
+- Algorithm description
+- Model parameters
+- Performance metrics
+- Advantages
+- Limitations
+- Training status
+- Relevant visualizations
+
+### E. Model Comparison Arena
+
+Create a dedicated comparison section containing:
+
+- Interactive comparison table
+- RMSE comparison chart
+- R² comparison chart
+- Actual vs predicted plots
+- Model ranking
+- Baseline vs optimized performance
+- Best model indicator
+
+### F. Prediction Studio
+
+Upgrade the existing prediction interface with:
+
+- Model selection dropdown
+- Input validation
+- Predict button
+- Reset button
+- Example input presets derived from valid dataset records
+- Prediction result cards
+- Side-by-side model predictions
+
+### G. Model Optimization Centre
+
+Display:
+
+- Hyperparameter search results
+- Cross-validation results
+- Best parameter configurations
+- Baseline vs optimized performance
+- Overfitting analysis
+
+### H. Reports and Downloads
+
+Allow users to download available:
+
+- Model comparison CSV
+- Evaluation graphs
+- Jupyter Notebook
+- Project report
+- Trained model artifacts
+
+### UI/UX Requirements
+
+- Preserve the existing visual identity.
+- Maintain consistent typography and spacing.
+- Use professional dashboard layouts.
+- Include responsive designs for desktop, tablet and mobile.
+- Support accessible colours and readable charts.
+- Provide meaningful tooltips for Machine Learning terminology.
+- Include loading, empty, success and error states.
+- Use smooth, subtle animations.
+- Support dark and light themes if already present or easily integrated.
+- Avoid excessive animations that interfere with data analysis.
+- Ensure every button and navigation item works correctly.
+- Never display mock model metrics as actual results.
+
+---
+
+## 19. Interactive What-If Analysis – Optional Enhancement
+
+Introduce a What-If Analysis module to demonstrate how changes in housing features affect predicted house values.
+
+Allow users to adjust input features using sliders or numeric controls.
+
+For example:
+
+- Increase median income.
+- Change house age.
+- Increase average room count.
+- Modify average occupancy.
+- Change geographical coordinates within valid ranges.
+
+Dynamically update:
+
+- Predicted house price
+- Difference from the original prediction
+- Percentage change
+- Predictions from different models
+
+Display a comparison chart showing the original and modified predictions.
+
+Clearly explain that these changes demonstrate model sensitivity and do not establish causal relationships between features and house prices.
+
+---
+
+## 20. Model Persistence Using Joblib
+
+Save the trained best-performing model for future use.
+
+Prefer saving the complete fitted preprocessing and prediction pipeline together.
+
+Use:
+
+```python
+import joblib
+
+joblib.dump(
+    best_pipeline,
+    "models/best_model.pkl"
+)
+```
+
+Optionally save all trained models:
+
+- linear_regression.pkl
+- ridge_regression.pkl
+- decision_tree.pkl
+- best_model.pkl
+
+If preprocessing is implemented separately, also save:
+
+- scaler.pkl
+
+Store model metadata containing:
+
+- Model name
+- Feature names and order
+- Model parameters
+- Evaluation metrics
+- Training date
+- Dataset information
+- Library versions
+
+Ensure that saved models can be loaded and used without retraining.
+
+Only load trusted model artifacts.
+
+---
+
+## 21. Mandatory Jupyter Notebook
+
+Create a fully executable Jupyter Notebook with the exact filename specified in the Task 2 PDF:
+
+`AI_ML_Task2_Model_Comparison.ipynb`
+
+Even if the existing project is a website or dashboard, this notebook is mandatory.
+
+Organize the notebook into the following sections:
+
+1. Project introduction
+2. Objective of Task 2
+3. Improvements over Task 1
+4. Importing required libraries
+5. Dataset loading
+6. Dataset exploration
+7. Data preprocessing
+8. Feature and target separation
+9. Train-test split
+10. Feature scaling
+11. Linear Regression
+12. Ridge Regression
+13. Decision Tree Regression
+14. Model training
+15. Model evaluation
+16. Model performance comparison table
+17. Model comparison visualizations
+18. Hyperparameter optimization
+19. Cross-validation
+20. Overfitting and underfitting analysis
+21. Best model selection
+22. Actual vs predicted house prices
+23. Custom house price prediction
+24. Model persistence
+25. Final observations
+26. Conclusion
+
+### Notebook Requirements
+
+- Use descriptive Markdown headings.
+- Explain each major code section.
+- Include meaningful code comments.
+- Follow a logical execution order.
+- Display actual model outputs.
+- Include all mandatory graphs.
+- Include the complete model comparison table.
+- Ensure all cells execute successfully from top to bottom.
+- Avoid unnecessary duplicated code.
+- Ensure reproducibility.
+- Save the notebook with executed outputs when possible.
+
+---
+
+## 22. Mandatory PDF Report
+
+Generate a professional 1–2 page PDF report as required by Maincrafts Technology.
+
+Suggested filename:
+
+`AI_ML_Task2_Report.pdf`
+
+### Report Content
+
+**Title:** California Housing Lab – Feature Engineering, Model Optimization & Performance Comparison
+
+Include:
+
+- Project objective
+- Dataset description
+- Improvements over Task 1
+- Data preprocessing methodology
+- Feature scaling methodology
+- Train-test split
+- Machine Learning algorithms used
+- Model performance comparison table
+- Actual RMSE and R² results
+- Relevant performance visualization
+- Best-performing model
+- Justification for model selection
+- Key learning outcomes
+- Final conclusion
+
+### Report Requirements
+
+- Maintain a professional academic layout.
+- Keep the report within 1–2 pages.
+- Use readable fonts and consistent headings.
+- Include actual calculated results.
+- Ensure charts and tables remain readable.
+- Do not fabricate performance values.
+- Generate the final report only after successful model evaluation.
+
+---
+
+## 23. Recommended Project Structure
+
+Adapt the existing project structure instead of unnecessarily reorganizing everything.
+
+Suggested additions:
+
+```text
+California-Housing-Lab/
+│
+├── AI_ML_Task2_Model_Comparison.ipynb
+│
+├── src/
+│   ├── data_loader.py
+│   ├── preprocessing.py
+│   ├── train_models.py
+│   ├── evaluation.py
+│   ├── optimization.py
+│   ├── prediction.py
+│   └── visualization.py
+│
+├── models/
+│   ├── linear_regression.pkl
+│   ├── ridge_regression.pkl
+│   ├── decision_tree.pkl
+│   ├── best_model.pkl
+│   └── model_metadata.json
+│
+├── results/
+│   ├── model_comparison.csv
+│   ├── optimized_comparison.csv
+│   ├── rmse_comparison.png
+│   ├── r2_comparison.png
+│   ├── actual_vs_predicted.png
+│   ├── correlation_heatmap.png
+│   ├── residual_analysis.png
+│   └── feature_importance.png
+│
+├── report/
+│   └── AI_ML_Task2_Report.pdf
+│
+├── tests/
+│   ├── test_preprocessing.py
+│   └── test_prediction.py
+│
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
+
+Retain all existing frontend, backend and Task 1 files that remain necessary.
+
+Create additional folders only when they improve project organization.
+
+---
+
+## 24. README Documentation
+
+Update the existing GitHub README rather than discarding it.
+
+Include:
+
+- Project name and description
+- Project objectives
+- Task 1 overview
+- Task 2 enhancements
+- Key features
+- Dataset information
+- Technology stack
+- Machine Learning algorithms
+- Feature scaling methodology
+- Model optimization
+- Performance comparison table
+- Actual evaluation results
+- Screenshots and visualizations
+- Installation instructions
+- Usage instructions
+- Project folder structure
+- Jupyter Notebook instructions
+- Model persistence
+- Learning outcomes
+- Future scope
+- Acknowledgements to Maincrafts Technology
+
+Include a dedicated section titled:
+
+### What's New in Task 2?
+
+Highlight:
+
+- Feature standardization
+- Leakage-free preprocessing
+- Multiple regression models
+- Ridge regularization
+- Decision Tree regression
+- Model performance comparison
+- Hyperparameter tuning
+- Cross-validation
+- Overfitting analysis
+- Best model selection
+- Advanced visualizations
+- Enhanced prediction functionality
+- Model persistence
+- PDF report generation
+
+---
+
+## 25. Testing and Quality Assurance
+
+Before considering the project complete, perform comprehensive testing.
+
+Verify:
+
+- Dataset loads successfully.
+- All existing Task 1 features remain functional.
+- Feature and target variables are correctly separated.
+- Train-test splitting is reproducible.
+- StandardScaler is fitted only on training data.
+- No data leakage occurs.
+- All three mandatory models train successfully.
+- Evaluation metrics are correctly calculated.
+- Comparison tables contain real results.
+- All graphs are generated correctly.
+- Best model selection is based on actual metrics.
+- Hyperparameter tuning uses training-only cross-validation.
+- Custom predictions use the correct preprocessing.
+- Invalid inputs are handled properly.
+- Saved models load successfully.
+- Loaded models produce consistent predictions.
+- Jupyter Notebook executes without errors.
+- PDF report contains verified results.
+- Existing dashboard remains functional.
+- Download and export functionality works where implemented.
+
+If any dependency, dataset download or environment issue prevents execution, clearly report the blocker instead of fabricating successful outputs.
+
+---
+
+## 26. Mandatory Final Deliverables
+
+The following three deliverables are compulsory according to the Maincrafts Technology Task 2 instructions.
+
+### Deliverable 1
+
+A fully executable Jupyter Notebook named:
+
+`AI_ML_Task2_Model_Comparison.ipynb`
+
+### Deliverable 2
+
+A model performance comparison table containing actual RMSE and R² scores for:
+
+- Linear Regression
+- Ridge Regression
+- Decision Tree Regressor
+
+### Deliverable 3
+
+A professional 1–2 page PDF explaining:
+
+- Methodology
+- Results
+- Model comparison
+- Best model selection
+- Conclusions
+
+### Additional Deliverables
+
+- Updated existing California Housing Lab source code
+- Trained model files
+- Model metadata
+- Performance graphs
+- Exportable CSV results
+- Updated README.md
+- requirements.txt
+- Updated prediction interface, if applicable
+- Testing and verification summary
+
+---
+
+## 27. Expected Final Outcome
+
+The upgraded California Housing Lab should evolve from a basic house price prediction project into a comprehensive Machine Learning experimentation, evaluation and prediction platform.
+
+The final project should demonstrate:
+
+- Real-world dataset handling
+- Professional data preprocessing
+- Feature engineering and standardization
+- Multiple regression algorithms
+- Model regularization
+- Hyperparameter optimization
+- Cross-validation
+- Model performance evaluation
+- Overfitting prevention
+- Visual performance analysis
+- Intelligent model selection
+- Reusable trained models
+- Reproducible Machine Learning workflows
+
+The project should be suitable for:
+
+- Maincrafts Technology internship submission
+- GitHub portfolio
+- LinkedIn project showcase
+- Machine Learning demonstrations
+- Technical interviews
+- Academic presentations
+
+---
+
+## 28. Final Execution Instructions
+
+Begin by inspecting the existing Task 1 project.
+
+Identify which requirements are already implemented and which need to be added.
+
+Create an implementation plan and upgrade the existing project incrementally.
+
+Prioritize the mandatory Task 2 requirements before adding optional features.
+
+Do not simply provide sample code, pseudocode, implementation suggestions or static interface mockups. Implement the actual working functionality within the existing project.
+
+Run the Machine Learning pipeline, execute the notebook, calculate real evaluation metrics, generate visualizations and prepare the final PDF report.
+
+At the end, provide a development summary containing:
+
+- Existing features retained
+- New features implemented
+- Files created
+- Files modified
+- Bugs fixed
+- Actual model performance results
+- Best-performing model and justification
+- Testing results
+- Known limitations
+- Remaining blockers, if any
+- Instructions to run the upgraded project
+
+The final implementation must be functional, reproducible, professionally documented and compliant with the mandatory Maincrafts Technology AI/ML Task 2 requirements.

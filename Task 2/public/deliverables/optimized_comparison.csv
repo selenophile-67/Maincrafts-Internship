@@ -1,0 +1,6 @@
+Model,Parameters,CV_RMSE_5Fold,Train_RMSE,Test_RMSE,Test_MAE,Test_R2,RMSE_Improvement_Pct
+"Linear Regression (Baseline)","OLS, StandardScaler",0.7358,0.727,0.7469,0.5467,0.5914,0
+"Ridge Regression (Baseline)","alpha=1.0",0.7358,0.727,0.7469,0.5467,0.5914,0
+"Ridge Regression (Optimized)","alpha=100 (5-fold CV)",0.7355,0.7275,0.7471,0.5463,0.5912,-0.027
+"Decision Tree (Baseline)","max_depth=5, leaves=32",0.7202,0.7031,0.7405,0.5353,0.5984,0.86
+"Decision Tree (Optimized)","max_depth=12, split=10, leaf=10",0.614,0.4726,0.619,0.4104,0.7194,16.41

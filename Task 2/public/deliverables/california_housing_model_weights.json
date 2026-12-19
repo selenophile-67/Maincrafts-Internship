@@ -1,0 +1,19 @@
+{
+  "model": "Ordinary Least Squares (LinearRegression)",
+  "intercept": -38.71913,
+  "coefficients": {
+    "MedInc": 0.388362,
+    "HouseAge": 0.009278,
+    "AveRooms": -0.018828,
+    "AveBedrms": 0.218754,
+    "Population": -0.000004,
+    "AveOccup": -0.003239,
+    "Latitude": -0.450234,
+    "Longitude": -0.459454
+  },
+  "metrics": {
+    "mae": 0.5467,
+    "rmse": 0.7469,
+    "r2": 0.5914
+  }
+}

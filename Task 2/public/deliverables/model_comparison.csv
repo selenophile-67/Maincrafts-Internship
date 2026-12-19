@@ -1,0 +1,4 @@
+Model,Parameters,Train_RMSE,Test_RMSE,Test_MAE,Test_MSE,Train_R2,Test_R2,CV_RMSE_5Fold,Train_Time_ms
+"Linear Regression","OLS (StandardScaler pipeline)",0.727,0.7469,0.5467,0.5578,0.6006,0.5914,0.7358,13.23
+"Ridge Regression","alpha=1.0 (L2 + StandardScaler)",0.727,0.7469,0.5467,0.5578,0.6006,0.5914,0.7358,24.02
+"Decision Tree Regressor","max_depth=5, leaves=32, seed=42",0.7031,0.7405,0.5353,0.5484,0.6263,0.5984,0.7202,90.87
