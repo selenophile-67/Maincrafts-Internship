@@ -691,9 +691,8 @@ Additional acknowledgements to:
 
 **Oishee Biswas**
 
-B.Tech Student | AI & ML Enthusiast | Web Developer
+GitHub: [@selenophile-67](https://github.com/selenophile-67)
 
-Developed as part of the **Artificial Intelligence & Machine Learning Internship – Maincrafts Technology**.
 
 ### Project Milestones
 
