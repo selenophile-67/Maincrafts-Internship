@@ -607,7 +607,7 @@ git push origin feature/your-feature
 
 **Oishee Biswas**
 
-GitHub: [@oishee17](https://github.com/selenophile-67)
+GitHub: [@selenophile-67](https://github.com/selenophile-67)
 
 ---
 
